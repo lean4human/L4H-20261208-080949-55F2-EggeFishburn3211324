@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of length $n$ lists each integer $1,\\ldots,n$ once.",
+      "id": "permutation-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn-pattern",
+      "lean_fragment": "def EggeFishburn3211324.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern if none of its subsequences has the same relative order as the pattern.",
+      "id": "classical-avoidance",
+      "lean_fragment": "def EggeFishburn3211324.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_n(321,1324)$ be the set of length-$n$ Fishburn permutations avoiding both classical patterns $321$ and $1324$.",
+      "id": "avoidance-class",
+      "lean_fragment": "let count := (EggeFishburn3211324.avoiders n [[3, 2, 1], [1, 3, 2, 4]]).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Egge conjectured that for every integer $n\\ge 3$,\n\n$$\n\\lvert F_n(321,1324)\\rvert=\\frac{3n^2-13n+20}{2}.\n$$",
+      "id": "equation-39",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let count := (EggeFishburn3211324.avoiders n [[3, 2, 1], [1, 3, 2, 4]]).ncard\n    (2 : ℤ) * (count : ℤ) = 3 * (n : ℤ)^2 - 13 * (n : ℤ) + 20",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4854fb7e65dbfd99bc94dad121e34a0059865804",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition counts one-line permutations of 1 through n with the two classical avoidance conditions and the Fishburn condition. It expresses the count in exact arithmetic for every n ≥ 3.",
+      "credit": "Eric S. Egge posed Eq. (39) on p. 39 of arXiv:2208.01484v1 (2022). Yujie Du and Philip B. Zhang proved it in arXiv:2302.13767v3, §2.3, Theorem 2.6 (2024).",
+      "motivation": "Conjecture 10.17, Eq. (39) asks for the exact quadratic count of the Fishburn permutations avoiding the classical patterns 321 and 1324.",
+      "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of length $n$ lists each integer $1,\\ldots,n$ once. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if none of its subsequences has the same relative order as the pattern.\n\nLet $F_n(321,1324)$ be the set of length-$n$ Fishburn permutations avoiding both classical patterns $321$ and $1324$. Egge conjectured that for every integer $n\\ge 3$,\n\n$$\n\\lvert F_n(321,1324)\\rvert=\\frac{3n^2-13n+20}{2}.\n$$",
+      "title": "Egge’s Conjecture 10.17, equation (39), on Fishburn permutations avoiding 321 and 1324"
+    },
+    "zh": {
+      "contribution": "Lean 对满足 Fishburn 条件且同时避免两种经典模式的置换计数，用整数等式表达每个 n ≥ 3 时的原公式。",
+      "credit": "Eric S. Egge 在 arXiv:2208.01484v1（2022）第 39 页提出猜想。Yujie Du 与 Philip B. Zhang 在 arXiv:2302.13767v3（2024）第 2.3 节定理 2.6 给出完整书面证明。",
+      "motivation": "Eric S. Egge 猜想 10.17 的式 (39) 给出同时避免经典模式 321 和 1324 的 Fishburn 置换的精确计数。",
+      "statement": "长为 $n$ 的置换 $\\pi=\\pi_1\\cdots\\pi_n$ 将整数 $1,\\ldots,n$ 各排列一次。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若不存在与某个经典模式的相对大小次序相同的子序列，则称该置换避免这个模式。\n\n记 $F_n(321,1324)$ 为长为 $n$ 且同时避免经典模式 $321$ 和 $1324$ 的 Fishburn 置换集合。Egge 猜想，对每个整数 $n\\ge 3$ 都有\n\n$$\n\\lvert F_n(321,1324)\\rvert=\\frac{3n^2-13n+20}{2}.\n$$",
+      "title": "Egge 猜想 10.17 式 (39) 中同时避免 321 和 1324 的 Fishburn 置换计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080949-55F2-EggeFishburn3211324",
+  "review_scope": {
+    "boundary_cases": "Length 3 has 4 members. Length 2 falls outside the conjecture and has 2 members, while the polynomial gives 3.",
+    "correspondence": {
+      "conclusion": "The target equates twice the finite cardinality with 3n² − 13n + 20 over ℤ, which is equivalent to the printed rational expression.",
+      "correspondence": "List.Perm models permuting [n]. Bounded zero-based reads model the forbidden triple. Strict rank relabeling and List.Sublist model the two classical patterns, and Set.ncard counts the finite class.",
+      "definitions": "The Fishburn condition uses the forbidden triple of §1 p. 1. Classical avoidance and the notation Fₙ are from §1 p. 3.",
+      "hypotheses": "The only numerical hypothesis is n ≥ 3. Class membership imposes all of permutation, Fishburn and simultaneous classical avoidance.",
+      "reviewer": "site-review-UWrbMnvUrdosLXVd3ypYeyjsQukaZAnbtlPDqZ-UobM",
+      "scope": "The target covers the full range of Eq. (39). Equations (38) and (40)–(43) have their own avoidance classes.",
+      "source_statement": "Eric S. Egge, arXiv:2208.01484v1, §10, Conjecture 10.17, p. 39, Eq. (39), https://arxiv.org/html/2208.01484v1#S10.E39. |Fₙ(321,1324)| = (3/2)n² − (13/2)n + 10 for n ≥ 3."
+    },
+    "dependencies": "The fixed Lean 4.35.0 and Mathlib environment compiled the exact frozen target, along with checks of finite cardinality, polynomial equivalence, and correspondence with fixed TrureTuring definitions.",
+    "domains": "Lengths n ≥ 3, one-line permutations of {1,…,n}, and classical patterns 321 and 1324. Lean uses natural list entries and zero-based natural positions.",
+    "nonvacuity": "Every length in range admits the ascending permutation. Each class is contained in the finite set of permutations of [n].",
+    "preparer": "site-publication-4854fb7e65dbfd99bc94dad121e34a0059865804",
+    "reviewer": "site-review-UWrbMnvUrdosLXVd3ypYeyjsQukaZAnbtlPDqZ-UobM",
+    "source_sha256": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88",
+    "target_digest": "927251781c61736cd311e2326a29216850f2f8c1dc91413afea718c780833c13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "§10, Conjecture 10.17, equation (39), p. 39. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge proposed equation (39) in the 2022 preprint and reported checking it through n = 20. Yujie Du and Philip B. Zhang proved the full enumeration for n ≥ 3 in Theorem 2.6 of arXiv:2302.13767v3 (2024).",
+    "revision": "4854fb7e65dbfd99bc94dad121e34a0059865804",
+    "sha256": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88"
+  },
+  "source_digest": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88",
+  "sources": {
+    "README.md": {
+      "sha256": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A Fishburn permutation has no adjacent ascent whose first entry has its\nimmediate predecessor in value at a later position. Indices are zero-based. -/\ndef EggeFishburn3211324.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)\n\n/-- A classical pattern occurs if replacing its ranks by increasing values\ngives a sublist of the permutation. -/\ndef EggeFishburn3211324.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\n/-- Fishburn permutations of 1 through n avoiding each listed classical pattern. -/\ndef EggeFishburn3211324.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburn3211324.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburn3211324.occurs pattern p}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.17, equation (39).\nMultiplying by 2 lets us write the polynomial exactly over the integers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let count := (EggeFishburn3211324.avoiders n [[3, 2, 1], [1, 3, 2, 4]]).ncard\n    (2 : ℤ) * (count : ℤ) = 3 * (n : ℤ)^2 - 13 * (n : ℤ) + 20\n",
+    "state": "preparing",
+    "target_digest": "927251781c61736cd311e2326a29216850f2f8c1dc91413afea718c780833c13"
+  },
+  "target_id": "proposition"
+}
