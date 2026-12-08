@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080949-55F2-EggeFishburn3211324",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of length $n$ lists each integer $1,\\ldots,n$ once. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if none of its subsequences has the same relative order as the pattern.\n\nLet $F_n(321,1324)$ be the set of length-$n$ Fishburn permutations avoiding both classical patterns $321$ and $1324$. Egge conjectured that for every integer $n\\ge 3$,\n\n$$\n\\lvert F_n(321,1324)\\rvert=\\frac{3n^2-13n+20}{2}.\n$$",
+          "title": "Egge’s Conjecture 10.17, equation (39), on Fishburn permutations avoiding 321 and 1324",
+          "value": "The formula gives the exact quadratic count of the Fishburn class cut out by the two classical patterns 321 and 1324."
+        },
+        "zh": {
+          "statement": "长为 $n$ 的置换 $\\pi=\\pi_1\\cdots\\pi_n$ 将整数 $1,\\ldots,n$ 各排列一次。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若不存在与某个经典模式的相对大小次序相同的子序列，则称该置换避免这个模式。\n\n记 $F_n(321,1324)$ 为长为 $n$ 且同时避免经典模式 $321$ 和 $1324$ 的 Fishburn 置换集合。Egge 猜想，对每个整数 $n\\ge 3$ 都有\n\n$$\n\\lvert F_n(321,1324)\\rvert=\\frac{3n^2-13n+20}{2}.\n$$",
+          "title": "Egge 猜想 10.17 式 (39) 中同时避免 321 和 1324 的 Fishburn 置换计数",
+          "value": "该公式给出了由两个经典禁用模式 321 和 1324 确定的 Fishburn 置换类的精确二次计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.17, equation (39), p. 39. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed equation (39) in the 2022 preprint and reported checking it through n = 20. Yujie Du and Philip B. Zhang proved the full enumeration for n ≥ 3 in Theorem 2.6 of arXiv:2302.13767v3 (2024).",
+        "revision": "4854fb7e65dbfd99bc94dad121e34a0059865804",
+        "sha256": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88"
+      },
+      "state": "preparing",
+      "target_digest": "927251781c61736cd311e2326a29216850f2f8c1dc91413afea718c780833c13"
+    }
+  }
 }
