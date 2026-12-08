@@ -24,6 +24,30 @@
           "value": "该公式给出了由两个经典禁用模式 321 和 1324 确定的 Fishburn 置换类的精确二次计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Length 3 has 4 members. Length 2 falls outside the conjecture and has 2 members, while the polynomial gives 3.",
+        "correspondence": {
+          "conclusion": "The target equates twice the finite cardinality with 3n² − 13n + 20 over ℤ, which is equivalent to the printed rational expression.",
+          "correspondence": "List.Perm models permuting [n]. Bounded zero-based reads model the forbidden triple. Strict rank relabeling and List.Sublist model the two classical patterns, and Set.ncard counts the finite class.",
+          "definitions": "The Fishburn condition uses the forbidden triple of §1 p. 1. Classical avoidance and the notation Fₙ are from §1 p. 3.",
+          "hypotheses": "The only numerical hypothesis is n ≥ 3. Class membership imposes all of permutation, Fishburn and simultaneous classical avoidance.",
+          "reviewer": "site-review-UWrbMnvUrdosLXVd3ypYeyjsQukaZAnbtlPDqZ-UobM",
+          "scope": "The target covers the full range of Eq. (39). Equations (38) and (40)–(43) have their own avoidance classes.",
+          "source_statement": "Eric S. Egge, arXiv:2208.01484v1, §10, Conjecture 10.17, p. 39, Eq. (39), https://arxiv.org/html/2208.01484v1#S10.E39. |Fₙ(321,1324)| = (3/2)n² − (13/2)n + 10 for n ≥ 3."
+        },
+        "dependencies": "The fixed Lean 4.35.0 and Mathlib environment compiled the exact frozen target, along with checks of finite cardinality, polynomial equivalence, and correspondence with fixed TrureTuring definitions.",
+        "domains": "Lengths n ≥ 3, one-line permutations of {1,…,n}, and classical patterns 321 and 1324. Lean uses natural list entries and zero-based natural positions.",
+        "evidence": {
+          "audit_sha256": "c3d0a1ab24fe0f0f3e03a290c2d44773297397cf1f574591be495323f942db39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4c5b2d2e0a82cf1fff16e5d2baad4da9b4f461d9feaf0a84007d72e892b6ce8"
+        },
+        "nonvacuity": "Every length in range admits the ascending permutation. Each class is contained in the finite set of permutations of [n].",
+        "preparer": "site-publication-4854fb7e65dbfd99bc94dad121e34a0059865804",
+        "reviewer": "site-review-UWrbMnvUrdosLXVd3ypYeyjsQukaZAnbtlPDqZ-UobM",
+        "source_sha256": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88",
+        "target_digest": "927251781c61736cd311e2326a29216850f2f8c1dc91413afea718c780833c13"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "4854fb7e65dbfd99bc94dad121e34a0059865804",
         "sha256": "3f88771ba06314e5594685972b6a890cd5586448a46192c7494cbd28389e4a88"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "927251781c61736cd311e2326a29216850f2f8c1dc91413afea718c780833c13"
     }
   }
